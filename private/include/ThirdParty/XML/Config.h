@@ -6,15 +6,26 @@
 
 #pragma once
 
+#include <KDbg/Detail/Config.h>
+
 #include <libxml/parser.h>
 #include <libxml/tree.h>
-#include <string>
 
-struct NavHintsPragma final {
+#include <filesystem>
+#include <string>
+#include <vector>
+
+namespace KDbg {
+
+struct TIER0_API NavHintsPragma final {
   std::string key;
   std::string value;
 };
 
-struct NavHintsImage final {
+struct TIER0_API NavHintsImage final {
   std::string url;
 };
+
+}
+
+// EOF

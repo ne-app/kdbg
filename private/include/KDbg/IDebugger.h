@@ -17,7 +17,7 @@ namespace KDbg {
 /// \brief Debugger contract class in C++, as per the design states.
 /// \author Amlal El Mahrouss
 /// =========================================================== ///
-class IDebugger {
+class TIER0_API IDebugger {
  public:
   explicit IDebugger() = default;
   virtual ~IDebugger() = default;

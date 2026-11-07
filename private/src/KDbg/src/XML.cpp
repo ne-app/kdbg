@@ -5,15 +5,16 @@
 // Official repository: https://github.com/ne-app/kdbg
 
 #include <ThirdParty/XML/XML.h>
-#include <filesystem>
 
 /// @note should we throw if path is not regular inode?
 
 namespace KDbg {
 
-inline bool INavHintsDelegate::Load(const std::string& path) noexcept {
-  if (!std::filesystem::exists(path)) return false;
-  if (!std::filesystem::is_regular_file(path)) return false;
+int32_t INavHintsDelegate::Load(const std::string& path) noexcept {
+  if (path.empty()) return EXIT_FAILURE;
+
+  if (!std::filesystem::exists(path)) return EXIT_FAILURE;
+  if (!std::filesystem::is_regular_file(path)) return EXIT_FAILURE;
 
   m_pragmas.clear();
   m_images.clear();
@@ -21,12 +22,15 @@ inline bool INavHintsDelegate::Load(const std::string& path) noexcept {
 
   xmlDoc* doc = xmlReadFile(path.c_str(), 
       nullptr, XML_PARSE_NOERROR | XML_PARSE_NOWARNING);
-  if (!doc) return false;
+  if (!doc) return EXIT_FAILURE;
 
   xmlNode* root = xmlDocGetRootElement(doc);
-  if (!root || xmlStrcmp(root->name, BAD_CAST "NavigationHints") != 0) {
-    xmlFreeDoc(doc);
-    return false;
+  
+  if (!root || xmlStrcmp(root->name, BAD_CAST "NavigationHints") != 0) {  
+    if (doc) xmlFreeDoc(doc);
+    doc = nullptr;
+
+    return EXIT_FAILURE;
   }
 
   for (xmlNode* node = root->children; node; node = node->next) {
@@ -68,7 +72,8 @@ inline bool INavHintsDelegate::Load(const std::string& path) noexcept {
 
   xmlFreeDoc(doc);
   m_valid = true;
-  return true;
+  
+  return EXIT_SUCCESS;
 }
 
 std::string INavHintsDelegate::Pragma(const std::string& key) const noexcept {

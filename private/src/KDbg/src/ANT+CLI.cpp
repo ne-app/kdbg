@@ -19,11 +19,8 @@ using namespace ::KDbg::ANT;
 static bool kKeepRunning = false;
 
 static IKrnlDebugger kKernelDebugger;
-
 static KDbg::ProcessID kPID = 0L;
-
 static KDbg::CAddress kActiveAddress = nullptr;
-
 static Tier0::STLString kProgPath = "";
 
 static void dbgi_ctrlc_handler(std::int32_t) {
@@ -43,7 +40,7 @@ TIER0KIT_MODULE(DebuggerAnt) {
 
   KDbg::INavHintsDelegate del;
 
-  if (strcmp(argv[1], "--Xmanifest") == 0 && del.Load(argv[2])) {
+  if (strcmp(argv[1], "--Xmanifest") == 0 && del.Load(argv[2]) == EXIT_SUCCESS) {
     kProgPath = del.Pragma("SystemURI");
     kProgPath += ":";
     kProgPath += del.Pragma("SystemPort");

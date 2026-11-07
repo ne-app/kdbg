@@ -18,16 +18,21 @@
 #include <ocl.hpp>
 #endif
 
+#ifndef TIER0_API
+#define TIER0_API
+#endif
+
 namespace Tier0 {
 
-inline static constexpr int kBaseYear = 1900;
-using STLString                       = std::string;
+using STLString                    = std::string;
 
 #ifdef __TIER0_USE_OCL__
-using RopeString                      = ocl::tproc::crope;
+using RopeString = ocl::tproc::crope;
 #else
 using RopeString = STLString;
 #endif
+
+inline constexpr int32_t kBaseYear = 1900;
 
 inline STLString current_date() noexcept {
   auto time_data   = time(nullptr);

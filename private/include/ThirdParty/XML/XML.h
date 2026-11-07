@@ -7,7 +7,6 @@
 #pragma once
 
 #include <ThirdParty/XML/Config.h>
-#include <vector>
 
 /// =========================================================== ///
 /// @file ThirdParty/XML/XML.h
@@ -21,7 +20,7 @@ namespace KDbg {
 /// \brief Parses .navhints XML file via libxml2.
 /// \author Amlal El Mahrouss
 /// =========================================================== ///
-class INavHintsDelegate {
+class TIER0_API INavHintsDelegate {
  public:
   INavHintsDelegate()  = default;
   virtual ~INavHintsDelegate() = default;
@@ -30,7 +29,7 @@ class INavHintsDelegate {
   INavHintsDelegate& operator=(const INavHintsDelegate&) = default;
 
  public:
-  virtual bool Load(const std::string& path) noexcept;
+  int32_t Load(const std::string& path) noexcept;
 
   const std::vector<NavHintsPragma>& Pragmas() const noexcept;
   const std::vector<NavHintsImage>&  Images()  const noexcept;

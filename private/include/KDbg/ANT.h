@@ -21,7 +21,7 @@ namespace KDbg::ANT {
 /// \brief ANT Debugger Contract for its debugging.
 /// \author Amlal El Mahrouss
 /// =========================================================== ///
-class IKrnlDebugger DK_DEBUGGER_CONTRACT {
+class TIER0_API IKrnlDebugger DK_DEBUGGER_CONTRACT {
  public:
   IKrnlDebugger();
   virtual ~IKrnlDebugger() override;
