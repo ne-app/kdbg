@@ -6,7 +6,7 @@
     "../../include"
   ],
   "sources_path": [ "src/*.cpp" ],
-  "output_name": "Ant.KDbg.dll",
+  "output_name": "dist/Ant.KDbg.dll",
   "compiler_flags": [ "-shared", "$(pkg-config --cflags --libs libxml-2.0)", "-lws2_32" ],
   "cpp_macros": [
     "__TIER0__=202505",

@@ -18,10 +18,10 @@ using namespace ::KDbg::ANT;
 
 static bool kKeepRunning = false;
 
-static IKrnlDebugger kKernelDebugger;
-static KDbg::ProcessID kPID = 0L;
-static KDbg::CAddress kActiveAddress = nullptr;
-static Tier0::STLString kProgPath = "";
+static IKrnlDebugger    kKernelDebugger;
+static KDbg::ProcessID  kPID           = 0L;
+static KDbg::CAddress   kActiveAddress = nullptr;
+static Tier0::STLString kProgPath      = "";
 
 static void dbgi_ctrlc_handler(std::int32_t) {
   if (!kPID || kProgPath.empty()) return;
@@ -34,9 +34,8 @@ static void dbgi_ctrlc_handler(std::int32_t) {
 }
 
 TIER0KIT_MODULE(DebuggerAnt) {
-  pfd::notify("ANT Event",
-              "ANT Kernel Debugger\n(C) 2025-2026 Ne.app, all "
-              "rights reserved.");
+  pfd::notify("ANT Event", "ANT Kernel Debugger\n(C) 2025-2026 Ne.app, all "
+                           "rights reserved.");
 
   KDbg::INavHintsDelegate del;
 
@@ -114,4 +113,4 @@ TIER0KIT_MODULE(DebuggerAnt) {
   return EXIT_FAILURE;
 }
 
-#endif  // DK_KRNL_DEBUGGER
+#endif // DK_KRNL_DEBUGGER

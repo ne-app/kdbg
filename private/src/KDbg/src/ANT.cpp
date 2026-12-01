@@ -10,10 +10,14 @@
 #include <winsock.h>
 #endif
 
+#ifndef DEBUGGERKIT_WINDOWS
+#define closesocket close
+#endif
+
 #ifdef DK_KRNL_DEBUGGER
 
 /// @author Amlal El Mahrouss
-/// @brief Kernel Debugger Protocol for Ne.app Ant
+/// @brief Kernel Debugger Protocol for Ne.app ANT and NeANT.
 
 #include <KDbg/ANT.h>
 #include <ThirdParty/Dialogs/Dialogs.h>
@@ -24,8 +28,8 @@ using namespace ::KDbg::ANT;
 IKrnlDebugger::IKrnlDebugger()  = default;
 IKrnlDebugger::~IKrnlDebugger() = default;
 
-bool IKrnlDebugger::Attach(const Tier0::STLString& path,
-                              const Tier0::STLString& argv, ProcessID& pid) noexcept {
+bool IKrnlDebugger::Attach(const Tier0::STLString& path, const Tier0::STLString& argv,
+                           ProcessID& pid) noexcept {
   if (path.empty() || argv.empty()) return NO;
 
   m_socket = ::socket(AF_INET, SOCK_STREAM, 0);
@@ -33,7 +37,7 @@ bool IKrnlDebugger::Attach(const Tier0::STLString& path,
   if (m_socket == -1) return NO;
 
   struct sockaddr_in server_addr;
-  ::memset(&server_addr,0, sizeof(struct sockaddr_in));
+  ::memset(&server_addr, 0, sizeof(struct sockaddr_in));
 
   server_addr.sin_family = AF_INET;
   server_addr.sin_port   = htons(kDebugPort);
@@ -90,10 +94,6 @@ bool IKrnlDebugger::Continue() noexcept {
   return ret;
 }
 
-#ifndef DEBUGGERKIT_WINDOWS
-#define closesocket close
-#endif
-
 bool IKrnlDebugger::Detach() noexcept {
   Tier0::STLString pkt = Detail::kDebugMagic;
   pkt += ";DTCH=1;\r";
@@ -101,11 +101,17 @@ bool IKrnlDebugger::Detach() noexcept {
   auto ret = ::send(m_socket, pkt.data(), pkt.size(), 0) > 0;
 
   if (ret)
-    ::closesocket(m_socket);
+    ret = ::closesocket(m_socket);
   else
     return NO;
+
+  if (!ret) return NO;
+
+  m_socket = 0;
 
   return ret;
 }
 
-#endif  // DK_KRNL_DEBUGGER
+#endif // DK_KRNL_DEBUGGER
+
+// EOF

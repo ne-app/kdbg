@@ -20,13 +20,12 @@ int32_t INavHintsDelegate::Load(const std::string& path) noexcept {
   m_images.clear();
   m_valid = false;
 
-  xmlDoc* doc = xmlReadFile(path.c_str(), 
-      nullptr, XML_PARSE_NOERROR | XML_PARSE_NOWARNING);
+  xmlDoc* doc = xmlReadFile(path.c_str(), nullptr, XML_PARSE_NOERROR | XML_PARSE_NOWARNING);
   if (!doc) return EXIT_FAILURE;
 
   xmlNode* root = xmlDocGetRootElement(doc);
-  
-  if (!root || xmlStrcmp(root->name, BAD_CAST "NavigationHints") != 0) {  
+
+  if (!root || xmlStrcmp(root->name, BAD_CAST "NavigationHints") != 0) {
     if (doc) xmlFreeDoc(doc);
     doc = nullptr;
 
@@ -72,7 +71,7 @@ int32_t INavHintsDelegate::Load(const std::string& path) noexcept {
 
   xmlFreeDoc(doc);
   m_valid = true;
-  
+
   return EXIT_SUCCESS;
 }
 
@@ -94,6 +93,6 @@ bool INavHintsDelegate::IsValid() const noexcept {
   return m_valid;
 }
 
-}  // namespace KDbg
+} // namespace KDbg
 
 // EOF
