@@ -7,3 +7,6 @@
 [submodule "EXTERNAL_HEADERS/RSL"]
 	path = EXTERNAL_HEADERS/RSL
 	url = git@github.com:ne-app/RSL.git
+[submodule "EXTERNAL_HEADERS/libxml2"]
+	path = EXTERNAL_HEADERS/libxml2
+	url = https://github.com/GNOME/libxml2.git

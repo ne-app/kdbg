@@ -3,7 +3,9 @@
   "compiler_std": "c++20",
   "headers_path": [
     "../../include/KDbg",
-    "../../include"
+    "../../include",
+    "../../../EXTERNAL_HEADERS/build/",
+    "../../../EXTERNAL_HEADERS/libxml2/include/"
   ],
   "sources_path": [ "src/*.cpp" ],
   "output_name": "dist/Ant.KDbg.dll",

@@ -3,6 +3,7 @@
 *.tmp
 *.bak
 *.swp
+EXTERNAL_HEADERS/build/*
 *~.nib
 local.properties
 .settings/
